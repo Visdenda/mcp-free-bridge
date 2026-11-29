@@ -1,12 +1,9 @@
 # @visdenda/mcp-free-bridge
 
-[![Visdenda Free MCP on Glama](https://glama.ai/mcp/connectors/com.visdenda/free/badges/score.svg)](https://glama.ai/mcp/connectors/com.visdenda/free)
-[![Visdenda Free MCP on Glama](https://glama.ai/mcp/servers/Visdenda/mcp-free-bridge/badges/score.svg)](https://glama.ai/mcp/servers/Visdenda/mcp-free-bridge)
-
 Zero-dependency stdio bridge for the anonymous Visdenda MCP server. It lets MCP clients that only
 speak stdio use the hosted endpoint at `https://visdenda.com/v1/mcp/free`.
 
-Current package version: `0.7.0`. The bridge remains a transparent proxy: tool names, schemas and
+Current package version: `0.7.1`. The bridge remains a transparent proxy: tool names, schemas and
 limits are served by the endpoint.
 
 Since 0.7.0 the hosted server's default `tools/list` omits `outputSchema` (same policy as the
