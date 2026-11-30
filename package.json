@@ -1,8 +1,9 @@
 {
   "name": "@visdenda/mcp-free-bridge",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "private": false,
   "license": "MIT",
+  "author": "Visdenda",
   "description": "Zero-dependency stdio bridge for the anonymous Visdenda free MCP server.",
   "keywords": [
     "mcp",

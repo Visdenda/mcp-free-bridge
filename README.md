@@ -3,7 +3,11 @@
 Zero-dependency stdio bridge for the anonymous Visdenda MCP server. It lets MCP clients that only
 speak stdio use the hosted endpoint at `https://visdenda.com/v1/mcp/free`.
 
-Current package version: `0.7.1`. The bridge remains a transparent proxy: tool names, schemas and
+- Website: **https://visdenda.com**
+- Free MCP endpoint (keyless, no sign-up): **https://visdenda.com/v1/mcp/free**
+- MCP server overview, both surfaces: **https://visdenda.com/mcp**
+
+Current package version: `0.7.2`. The bridge remains a transparent proxy: tool names, schemas and
 limits are served by the endpoint.
 
 Since 0.7.0 the hosted server's default `tools/list` omits `outputSchema` (same policy as the
