@@ -186,8 +186,7 @@ mcp-publisher publish                            # reads ./server.json
 
 The full launch order (org and mirror setup, npm → registry → directories, copy blocks and the
 pre-publish checklist) lives in the repository at
-`docs/operations/public-distribution.md` and
-`docs/seo/link-building/mcp-free-launch/README.md`.
+`docs/operations/public-distribution.md` and `docs/operations/mcp-directory.md`.
 
 ## License
 
