@@ -3,8 +3,15 @@
   "name": "com.visdenda/free",
   "title": "Visdenda Free MCP",
   "description": "SEO audit MCP: page findings with fixes, robots.txt per AI crawler, llms.txt checks. No API key.",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "websiteUrl": "https://visdenda.com/mcp/free",
+  "icons": [
+    {
+      "src": "https://visdenda.com/icons/mcp-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/Visdenda/mcp-free-bridge",
     "source": "github"
