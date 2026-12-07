@@ -1,6 +1,7 @@
 # @visdenda/mcp-free-bridge
 
 [![Visdenda Free MCP connector](https://glama.ai/mcp/connectors/com.visdenda/free/badges/score.svg)](https://glama.ai/mcp/connectors/com.visdenda/free)
+[![Listed on HookMCP](https://hookmcp.com/badge.svg)](https://hookmcp.com)
 
 Zero-dependency stdio bridge for the anonymous Visdenda MCP server. It lets MCP clients that only
 speak stdio use the hosted endpoint at `https://visdenda.com/v1/mcp/free`.
@@ -9,7 +10,7 @@ speak stdio use the hosted endpoint at `https://visdenda.com/v1/mcp/free`.
 - Free MCP endpoint (keyless, no sign-up): **https://visdenda.com/v1/mcp/free**
 - MCP server overview, both surfaces: **https://visdenda.com/mcp**
 
-Current package version: `0.7.3`. The bridge remains a transparent proxy: tool names, schemas and
+Current package version: `0.8.0`. The bridge remains a transparent proxy: tool names, schemas and
 limits are served by the endpoint.
 
 Since 0.7.0 the hosted server's default `tools/list` omits `outputSchema` (same policy as the
@@ -17,17 +18,17 @@ account server; model-facing tool selection only needs name/title/description/in
 clients that validate structured output can send `_meta: { "dev.visdenda/outputSchemas": true }`
 and get the full definitions back.
 
-Since 0.6.0 the free server serves 10 tools, including `visdenda_get_agent_skill`: it returns the
-`ai-crawler-readiness` SKILL.md (name, version, description, auth, compatibility, canonical URL,
-markdown and task references) without an API key, and the new `ai-crawler-readiness` prompt walks a
-client from that skill through `visdenda_audit_site` and a before/after comparison.
+Since 0.8.0 the free server serves six tools: `visdenda_check_page` (focused read-only checks),
+`visdenda_scan_page` (full scan with a seven-day report and `compareTo`),
+`visdenda_check_crawler_access`, `visdenda_search_ai_crawlers`, `visdenda_get_agent_skill` and
+`visdenda_connect_account`. `visdenda_get_agent_skill` returns the `ai-crawler-readiness`
+SKILL.md (name, version, description, auth, compatibility, canonical URL, markdown and task
+references) without an API key; the `ai-crawler-readiness` prompt walks a client from that skill
+through a focused check, a full scan and a before/after comparison.
 
 Since 0.5.2 the free server also exposes the `ai-crawler-readiness` skill as the
 `visdenda://skills/ai-crawler-readiness.md` resource; the bridge passes `resources/list` and
 `resources/read` through unchanged.
-
-Since 0.5.0 the hosted server also exposes ChatGPT-compatible `search` and `fetch` tools: `search`
-returns citable ids and URLs from the public SEO knowledge base, and `fetch` reads one entry by id.
 
 Since 0.3.0 the bridge also mirrors modern MCP request metadata (`MCP-Protocol-Version`, `Mcp-Method`,
 `Mcp-Name`, base64-encoding unsafe names) derived from each JSON-RPC message, so clients speaking
@@ -193,10 +194,3 @@ pre-publish checklist) lives in the repository at
 ## License
 
 MIT
-
-## Source
-
-This repository is the public source mirror of `@visdenda/mcp-free-bridge`. Development happens in
-a private monorepo; fixes are ported here before a release, and npm publishes from this repository
-with provenance. The hosted endpoint itself is documented at <https://visdenda.com/mcp/free>.
-Issues are welcome here.
