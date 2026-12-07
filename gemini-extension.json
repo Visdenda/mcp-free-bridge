@@ -1,6 +1,6 @@
 {
   "name": "mcp-free-bridge",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Measured SEO checks over MCP, no API key: AI crawler directory, one-page audit with fixes, cited knowledge search; verified sites continue on the account server.",
   "mcpServers": {
     "visdenda-free": {

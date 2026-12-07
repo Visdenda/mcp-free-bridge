@@ -10,7 +10,7 @@ speak stdio use the hosted endpoint at `https://visdenda.com/v1/mcp/free`.
 - Free MCP endpoint (keyless, no sign-up): **https://visdenda.com/v1/mcp/free**
 - MCP server overview, both surfaces: **https://visdenda.com/mcp**
 
-Current package version: `0.8.0`. The bridge remains a transparent proxy: tool names, schemas and
+Current package version: `0.8.1`. The bridge remains a transparent proxy: tool names, schemas and
 limits are served by the endpoint.
 
 Since 0.7.0 the hosted server's default `tools/list` omits `outputSchema` (same policy as the
@@ -59,6 +59,19 @@ pnpm start
 
 The process reads JSON-RPC messages from stdin and writes JSON-RPC responses to stdout, one JSON
 object per line. Diagnostics go to stderr only.
+
+## Call the endpoint directly
+
+The bridge only exists for clients that speak stdio. Anything that can send HTTP can call the
+hosted endpoint without installing anything:
+
+```bash
+curl -s https://visdenda.com/v1/mcp/free \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+One JSON-RPC object in, one JSON-RPC response out: no session and no key.
 
 ## Claude Desktop
 
