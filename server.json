@@ -3,7 +3,7 @@
   "name": "com.visdenda/free",
   "title": "Visdenda Free MCP",
   "description": "SEO audit MCP: page findings with fixes, robots.txt per AI crawler, llms.txt checks. No API key.",
-  "version": "0.7.3",
+  "version": "0.8.0",
   "websiteUrl": "https://visdenda.com/mcp/free",
   "icons": [
     {

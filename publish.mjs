@@ -26,6 +26,7 @@ import { fileURLToPath } from "node:url";
 const root = dirname(fileURLToPath(import.meta.url));
 const source = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const server = JSON.parse(readFileSync(join(root, "server.json"), "utf8"));
+const geminiExtension = JSON.parse(readFileSync(join(root, "gemini-extension.json"), "utf8"));
 const args = process.argv.slice(2);
 const checkOnly = args.includes("--check");
 const passthrough = args.filter((arg) => arg !== "--check");
@@ -77,6 +78,21 @@ expect(
 for (const file of PUBLISH_FILES) {
   expect(existsSync(join(root, file)), `missing publish file: ${file}`);
 }
+// gemini-extension.json 走镜像脚本同步到公开仓根（gallery 要求 manifest 在根），不进 npm
+// tarball，但版本号必须与包一致，否则 gallery 显示的版本与 tag 对不上。
+expect(
+  geminiExtension.version === source.version,
+  `gemini-extension.json version ${geminiExtension.version} must equal package.json version ${source.version}`,
+);
+// 扩展声明的 MCP 服务必须指回自家桥接包：曾有目录把 endpoint 写成账号面导致匿名 401，
+// 同一类错误在这里表现为装完即连不上。
+const geminiMcp = geminiExtension.mcpServers?.["visdenda-free"];
+expect(
+  geminiMcp?.command === "npx" &&
+    Array.isArray(geminiMcp?.args) &&
+    geminiMcp.args.includes("@visdenda/mcp-free-bridge"),
+  `gemini-extension.json mcpServers.visdenda-free must run npx @visdenda/mcp-free-bridge (got ${JSON.stringify(geminiMcp)})`,
+);
 const binPath = typeof source.bin === "object" ? Object.values(source.bin)[0] : undefined;
 expect(typeof binPath === "string", "package.json bin must map a command to a file");
 if (typeof binPath === "string") {
