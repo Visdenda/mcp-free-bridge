@@ -6,8 +6,14 @@
 Zero-dependency stdio bridge for the anonymous Visdenda MCP server. It lets MCP clients that only
 speak stdio use the hosted endpoint at `https://visdenda.com/v1/mcp/free`.
 
+Visdenda is an agent-native SEO console for agencies and their agents: page-level Search Console,
+GA4, AI-crawler and GEO citation evidence, audits and verified fixes. This package bridges the free
+server; the account server at `https://visdenda.com/v1/mcp` exposes 22 scoped tools over OAuth 2.1
+or an API key.
+
 - Website: **https://visdenda.com**
 - Free MCP endpoint (keyless, no sign-up): **https://visdenda.com/v1/mcp/free**
+- Account MCP endpoint (scoped key or OAuth): **https://visdenda.com/v1/mcp**
 - MCP server overview, both surfaces: **https://visdenda.com/mcp**
 
 Current package version: `0.8.1`. The bridge remains a transparent proxy: tool names, schemas and
