@@ -8,7 +8,7 @@ speak stdio use the hosted endpoint at `https://visdenda.com/v1/mcp/free`.
 
 Visdenda is an agent-native SEO console for agencies and their agents: page-level Search Console,
 GA4, AI-crawler and GEO citation evidence, audits and verified fixes. This package bridges the free
-server; the account server at `https://visdenda.com/v1/mcp` exposes 22 scoped tools over OAuth 2.1
+server; the account server at `https://visdenda.com/v1/mcp` exposes 23 scoped tools over OAuth 2.1
 or an API key.
 
 - Website: **https://visdenda.com**
@@ -16,7 +16,7 @@ or an API key.
 - Account MCP endpoint (scoped key or OAuth): **https://visdenda.com/v1/mcp**
 - MCP server overview, both surfaces: **https://visdenda.com/mcp**
 
-Current package version: `0.8.1`. The bridge remains a transparent proxy: tool names, schemas and
+Current package version: `0.9.1`. The bridge remains a transparent proxy: tool names, schemas and
 limits are served by the endpoint.
 
 Since 0.7.0 the hosted server's default `tools/list` omits `outputSchema` (same policy as the
