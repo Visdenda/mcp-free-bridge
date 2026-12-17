@@ -8,7 +8,7 @@ speak stdio use the hosted endpoint at `https://visdenda.com/v1/mcp/free`.
 
 Visdenda is an agent-native SEO console for agencies and their agents: page-level Search Console,
 GA4, AI-crawler and GEO citation evidence, audits and verified fixes. This package bridges the free
-server; the account server at `https://visdenda.com/v1/mcp` exposes 23 scoped tools over OAuth 2.1
+server; the account server at `https://visdenda.com/v1/mcp` exposes scoped tools over OAuth 2.1
 or an API key.
 
 - Website: **https://visdenda.com**
@@ -16,7 +16,7 @@ or an API key.
 - Account MCP endpoint (scoped key or OAuth): **https://visdenda.com/v1/mcp**
 - MCP server overview, both surfaces: **https://visdenda.com/mcp**
 
-Current package version: `0.9.1`. The bridge remains a transparent proxy: tool names, schemas and
+Current package version: `0.10.0`. The bridge remains a transparent proxy: tool names, schemas and
 limits are served by the endpoint.
 
 Since 0.7.0 the hosted server's default `tools/list` omits `outputSchema` (same policy as the
@@ -24,7 +24,7 @@ account server; model-facing tool selection only needs name/title/description/in
 clients that validate structured output can send `_meta: { "dev.visdenda/outputSchemas": true }`
 and get the full definitions back.
 
-Since 0.8.0 the free server serves six tools: `visdenda_check_page` (focused read-only checks),
+Since 0.8.0 the free server serves the page-level tools: `visdenda_check_page` (focused read-only checks),
 `visdenda_scan_page` (full scan with a seven-day report and `compareTo`),
 `visdenda_check_crawler_access`, `visdenda_search_ai_crawlers`, `visdenda_get_agent_skill` and
 `visdenda_connect_account`. `visdenda_get_agent_skill` returns the `ai-crawler-readiness`
@@ -34,7 +34,8 @@ through a focused check, a full scan and a before/after comparison.
 
 Since 0.5.2 the free server also exposes the `ai-crawler-readiness` skill as the
 `visdenda://skills/ai-crawler-readiness.md` resource; the bridge passes `resources/list` and
-`resources/read` through unchanged.
+`resources/read` through unchanged. Since 0.10.0 both MCP servers also advertise the standard
+MCP Skills extension (`skills/list`, `skills/get`, `skill://<name>/SKILL.md` and reference files).
 
 Since 0.3.0 the bridge also mirrors modern MCP request metadata (`MCP-Protocol-Version`, `Mcp-Method`,
 `Mcp-Name`, base64-encoding unsafe names) derived from each JSON-RPC message, so clients speaking
